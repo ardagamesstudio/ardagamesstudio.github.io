@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b2e">
+  <meta name="description" content="Zenavory Content Studio is a private Windows desktop tool for authorized video publishing and channel analytics for Zenavory Games.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zenavory Content Studio">
+  <meta property="og:description" content="A private desktop workspace for approved publishing and authorized YouTube channel analytics.">
+  <meta property="og:image" content="https://ardagamesstudio.github.io/assets/brand/zenavory-avatar-light.png">
+  <link rel="canonical" href="https://ardagamesstudio.github.io/content-studio/">
+  <title>Zenavory Content Studio · Zenavory Games</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/zenavory-favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/brand/zenavory-avatar-light.png">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="topbar site-shell">
+    <a class="brand-lockup" href="../" aria-label="Zenavory Games home"><img class="brand-symbol" src="../assets/brand/zenavory-mark.png" alt=""><span class="brand-text"><strong>ZENAVORY</strong><small>GAMES</small></span></a>
+    <nav class="top-links" aria-label="Main navigation"><a href="../">Games</a><a href="../privacy/">Website privacy</a><a class="cta-link" href="mailto:contact.ardagames@gmail.com">Contact</a></nav>
+  </header>
+  <main id="content" class="site-shell privacy-shell">
+    <div class="eyebrow">Zenavory Games · Studio operations</div>
+    <h1>Zenavory Content Studio</h1>
+    <p class="lead">A private Windows desktop application used by Zenavory Games to organize approved game videos, prepare publishing metadata, manage authorized YouTube publishing, and review channel performance.</p>
+
+    <section aria-labelledby="what-it-does">
+      <h2 id="what-it-does">What the application does</h2>
+      <p>Content Studio helps the studio operator select local video files and covers, prepare titles and descriptions, route approved material to authorized channels, schedule or publish content through supported platform APIs, and review YouTube Analytics reports. It also keeps local job status and remote identifiers so the operator can reconcile results and avoid duplicate uploads.</p>
+      <p>The application is installed and operated on a Windows computer. Google authorization opens in the system browser and returns to a temporary loopback address on that same computer. This public website is informational. It does not host the desktop application, receive OAuth tokens, or act as the OAuth callback.</p>
+      <p>Access is intended for the studio operator and account owners who explicitly authorize their own channels. There is no public account registration or self-service publishing service on this website.</p>
+    </section>
+
+    <section aria-labelledby="google-data">
+      <h2 id="google-data">Google data and permissions</h2>
+      <p>Depending on the channel feature the operator enables, Content Studio requests YouTube Data API access to upload and view channel information. A separate read-only Analytics connection can request channel and video performance reports. The exact consent screen scope list is shown by Google before authorization and may vary by feature.</p>
+      <ul>
+        <li><code>youtube.upload</code> supports uploading and managing the authorized channel’s videos.</li>
+        <li><code>youtube.readonly</code> supports viewing authorized channel information and reconciling video state.</li>
+        <li><code>youtube.force-ssl</code> is an optional schedule-management scope in the current client. Google describes this scope as allowing access to see, edit, and permanently delete videos, ratings, comments, and captions. The application uses it only where the operator chooses schedule management. The scope itself is broader than that intended workflow.</li>
+        <li><code>yt-analytics.readonly</code>, together with <code>youtube.readonly</code>, supports read-only YouTube Analytics reports when the separate Analytics connection is used.</li>
+      </ul>
+      <p>Data used by publishing includes channel identifiers and names, selected local media paths, operator-provided titles and descriptions, cover paths, scheduled times, upload progress, remote video identifiers, and remote status results. Analytics reports can include views, watch time, average view duration and percentage, likes, comments, shares, subscriber changes, and aggregated geography where the API returns it.</p>
+    </section>
+
+    <section aria-labelledby="privacy-link">
+      <h2 id="privacy-link">Privacy and contact</h2>
+      <p>Read the <a href="./privacy/">Zenavory Content Studio Privacy Policy</a> for details about local storage, Google data use, retention, deletion, and your choices. The operator and privacy contact is <a href="mailto:contact.ardagames@gmail.com">contact.ardagames@gmail.com</a>.</p>
+      <p>This page describes the application’s actual local desktop workflow. It does not claim that public OAuth Production verification has been completed.</p>
+    </section>
+    <p><a href="../">← Back to Zenavory Games</a></p>
+  </main>
+  <footer class="footer site-shell"><span>© 2026 Zenavory Games</span><div class="footer-links"><a href="./privacy/">Content Studio privacy</a><a href="../">Games</a><a href="mailto:contact.ardagames@gmail.com">Contact</a></div></footer>
+</body>
+</html>
+

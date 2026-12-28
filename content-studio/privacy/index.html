@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101d">
+  <meta name="description" content="Privacy policy for Zenavory Content Studio, including Google OAuth, YouTube API data, local storage, retention, and deletion.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zenavory Content Studio Privacy Policy">
+  <meta property="og:description" content="How the private desktop application handles Google OAuth, YouTube publishing, and Analytics data.">
+  <meta property="og:image" content="https://ardagamesstudio.github.io/assets/brand/zenavory-avatar-light.png">
+  <link rel="canonical" href="https://ardagamesstudio.github.io/content-studio/privacy/">
+  <title>Content Studio Privacy Policy · Zenavory Games</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand/zenavory-favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/brand/zenavory-avatar-light.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <header class="topbar site-shell">
+    <a class="brand-lockup" href="../../" aria-label="Zenavory Games home"><img class="brand-symbol" src="../../assets/brand/zenavory-mark.png" alt=""><span class="brand-text"><strong>ZENAVORY</strong><small>GAMES</small></span></a>
+    <nav class="top-links" aria-label="Main navigation"><a href="../">Content Studio</a><a href="../../privacy/">Website privacy</a><a class="cta-link" href="mailto:contact.ardagames@gmail.com">Contact</a></nav>
+  </header>
+  <main class="site-shell privacy-shell">
+    <div class="eyebrow">Zenavory Games · Desktop application</div>
+    <h1>Zenavory Content Studio Privacy Policy</h1>
+    <p><strong>Last updated: 28 December 2026.</strong> This policy applies to the private Windows desktop application Zenavory Content Studio and its Google OAuth, YouTube Data API, and YouTube Analytics integrations. It is separate from the Merge Out and Chroma Blast game policies.</p>
+    <p><strong>Data controller:</strong> Arda Akca, operating under the Zenavory Games studio brand. Contact: <a href="mailto:contact.ardagames@gmail.com">contact.ardagames@gmail.com</a>.</p>
+
+    <h2>Purpose and access</h2>
+    <p>The application is used by the studio operator to manage approved video publishing and inspect authorized channel performance. It does not provide public account registration. A Google account holder authorizes access through Google’s system browser. Google credentials are entered on Google’s page, not into this website. The desktop application uses a temporary loopback callback on the same computer; this GitHub Pages site does not receive authorization codes, access tokens, or refresh tokens.</p>
+
+    <h2>Google data accessed and actions taken</h2>
+    <p>For channels that an account holder explicitly authorizes, the application may obtain channel identifiers and names, request YouTube upload operations, read video and channel state, and schedule or update video publishing where the optional scheduling permission is granted. The operator selects the local media, cover, title, description, visibility, and schedule. The application sends those selected materials and metadata to YouTube and stores the returned video identifier and status to track the job and prevent duplicate uploads.</p>
+    <p>A separate, read-only Analytics authorization can retrieve views, engaged views where provided, watch time, average view duration and percentage, likes, comments, shares, subscriber gains and losses, and aggregated geography reports. Analytics data is used only inside the local application for channel and content reporting.</p>
+    <p>Scopes requested by the current application vary by feature. They include <code>https://www.googleapis.com/auth/youtube.upload</code> and <code>https://www.googleapis.com/auth/youtube.readonly</code>. Schedule management may additionally request <code>https://www.googleapis.com/auth/youtube.force-ssl</code>. Google defines that scope broadly to include seeing, editing, and permanently deleting videos, ratings, comments, and captions, even though the application’s schedule workflow is intended to manage the operator’s own video schedule. The separate Analytics connection requests <code>https://www.googleapis.com/auth/yt-analytics.readonly</code> with <code>youtube.readonly</code>. Google displays the exact scopes before a user grants access.</p>
+
+    <h2>Local storage and sharing</h2>
+    <ul>
+      <li>OAuth client configuration and channel credentials are stored on the Windows computer through Windows Credential Manager under the signed-in Windows user. The application does not send those stored credentials to this website.</li>
+      <li>Publishing queue records are stored in the application’s local SQLite state. They can include local file paths, operator-authored metadata, schedule and job status, upload progress, retry history, file fingerprints, remote video IDs, and returned URLs.</li>
+      <li>Analytics reports are cached in a separate local SQLite cache used by the Growth dashboard. The cache contains report data and import timestamps, not OAuth tokens.</li>
+      <li>Local video and cover files remain at the paths selected by the operator. They are uploaded to YouTube only when a permitted publishing operation is authorized.</li>
+    </ul>
+    <p>Google API data is used only for the user-facing publishing, reconciliation, and reporting features described here. It is not sold, used for advertising, or used to train general-purpose machine-learning models. API calls go directly from the desktop application to Google over HTTPS. This GitHub Pages website serves the informational pages and does not receive Content Studio data. GitHub may process ordinary web request information to host the pages under its service terms.</p>
+
+    <h2>Retention and deletion</h2>
+    <p>Credential entries remain in Windows Credential Manager until the operator removes them or revokes the Google grant. Local queue, deduplication, and publishing history is currently kept for operational reconciliation and duplicate prevention, with no general automatic expiry identified in the current desktop implementation. Analytics report rows remain in the local cache until removed by the operator. The original media files are not deleted by the application as part of publishing.</p>
+    <p>Google’s YouTube API policies set separate retention conditions for API data. Most other authorized YouTube API data must be refreshed or deleted within 30 calendar days. Certain authorized Analytics data can be retained as needed, but the client must periodically confirm authorization and current video status. The current desktop implementation has not yet been verified to enforce those retention and revalidation rules across every locally retained API-derived record. For this reason, public OAuth Production readiness remains blocked until that lifecycle is validated or corrected. The application has not been switched to OAuth Production by publishing this policy.</p>
+    <p>To request deletion of local Content Studio data, email the contact above and identify the channel or records concerned. The operator can remove the relevant credential entry, queue or Analytics records, and local copies where appropriate. Revoking the grant in your Google Account stops future API access but does not automatically delete local queue history or videos already uploaded to YouTube. Use YouTube Studio to manage or delete videos on YouTube. Removing local records does not delete a published video from YouTube.</p>
+
+    <h2>Security</h2>
+    <p>Tokens are kept in Windows Credential Manager rather than this public website. The application uses Google’s OAuth authorization flow in the system browser and communicates with Google APIs over HTTPS. Access is limited to the Windows user and account owner authorizations. The operator should keep Windows protected, restrict access to local application state, and promptly revoke access if a device or account is no longer trusted.</p>
+
+    <h2>Your choices and rights</h2>
+    <p>You may decline authorization, revoke the Google grant from your Google Account’s third-party connections, or contact the operator to request access, correction, restriction, or deletion of personal data. Revocation prevents future access but does not itself remove content or local records already retained. Where GDPR applies, requests and complaints may be made to the data controller or the competent supervisory authority.</p>
+
+    <h2>Policy changes and contact</h2>
+    <p>This policy will be updated if the application’s data practices change. Material changes to Google data use will be disclosed before the application requests the new access. For privacy requests, write to <a href="mailto:contact.ardagames@gmail.com">contact.ardagames@gmail.com</a>.</p>
+    <p><a href="../">← Back to Zenavory Content Studio</a></p>
+  </main>
+  <footer class="footer site-shell"><span>© 2026 Zenavory Games</span><div class="footer-links"><a href="../">Content Studio</a><a href="../../">Games</a><a href="mailto:contact.ardagames@gmail.com">Contact</a></div></footer>
+</body>
+</html>
+
